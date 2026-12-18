@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مقهى سُكّر | قهوة مختصة وحلويات في عمّان</title>
+<meta name="description" content="مقهى سُكّر: قهوة مختصة، حلويات صنع يومي، وجلسة هادئة. القائمة، أوقات الدوام، والطلب عبر واتساب.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f2f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1f19" media="(prefers-color-scheme: dark)">
+<link rel="preload" href="assets/fonts/tajawal-700.ttf" as="font" type="font/ttf" crossorigin>
+<style>
+  /* Tajawal is self-hosted (SIL Open Font License): the page makes no third-party requests. */
+  @font-face { font-family: "Tajawal"; font-weight: 400; font-display: swap; src: url(assets/fonts/tajawal-400.ttf) format("truetype"); }
+  @font-face { font-family: "Tajawal"; font-weight: 500; font-display: swap; src: url(assets/fonts/tajawal-500.ttf) format("truetype"); }
+  @font-face { font-family: "Tajawal"; font-weight: 700; font-display: swap; src: url(assets/fonts/tajawal-700.ttf) format("truetype"); }
+  @font-face { font-family: "Tajawal"; font-weight: 800; font-display: swap; src: url(assets/fonts/tajawal-800.ttf) format("truetype"); }
+
+  /* One palette: forest + bone + amber. Light by default, dark follows the system. */
+  :root {
+    --bg: #f2f3ec;
+    --surface: #e6e9de;
+    --ink: #14231c;
+    --muted: #55645b;
+    --line: #c3cab9;
+    --accent: #e3a03c;        /* fills: buttons */
+    --on-accent: #14231c;
+    --accent-ink: #8a4f0b;    /* amber as text on the page background */
+    --focus: #14231c;
+    --ease-out: cubic-bezier(.23, 1, .32, 1);
+    --radius: 16px;           /* photos */
+    --pill: 999px;            /* buttons and tabs */
+    font-family: "Tajawal", "Segoe UI", Tahoma, Arial, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1f19;
+      --surface: #16292a;
+      --ink: #f1f2ea;
+      --muted: #a9b5ac;
+      --line: #2c433b;
+      --accent-ink: #eaaf5a;
+      --focus: #eaaf5a;
+    }
+  }
+
+  * { box-sizing: border-box; margin: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: 88px; color-scheme: light dark; scrollbar-color: var(--line) var(--bg); accent-color: var(--accent); }
+  body { background: var(--bg); color: var(--ink); line-height: 1.75; font-size: 17px; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; text-decoration: none; }
+  ::selection { background: var(--accent); color: var(--on-accent); }
+  :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 6px; }
+  [hidden] { display: none !important; }
+  h1, h2, h3 { text-wrap: balance; }
+  p { text-wrap: pretty; }
+  .wrap { width: min(1120px, 100% - 40px); margin-inline: auto; }
+  .num { font-variant-numeric: tabular-nums; }
+
+  /* demo notice */
+  .demo { background: var(--accent); color: var(--on-accent); text-align: center; font-size: 14px; font-weight: 700; padding: 6px 12px; }
+
+  /* header */
+  header { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(10px); border-block-end: 1px solid var(--line); }
+  .bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 68px; }
+  .brand { font-weight: 800; font-size: 24px; letter-spacing: -.01em; }
+  nav { display: flex; gap: 28px; font-weight: 500; }
+  nav a { color: var(--muted); padding-block: 6px; transition: color 150ms var(--ease-out); }
+
+  /* buttons */
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; font: inherit; font-weight: 700; white-space: nowrap; border: 0; border-radius: var(--pill); padding: 12px 24px; cursor: pointer; transition: transform 160ms var(--ease-out), background-color 160ms var(--ease-out), box-shadow 160ms var(--ease-out); }
+  .btn:active { transform: scale(.97); }
+  .btn svg { width: 20px; height: 20px; flex: none; }
+  .btn-wa { background: var(--accent); color: var(--on-accent); }
+  .btn-ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 2px var(--line); }
+
+  /* hero */
+  .hero-grid { display: grid; grid-template-columns: 1.05fr .95fr; align-items: center; gap: 56px; padding-block: 56px 72px; }
+  .status { display: inline-flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 700; color: var(--muted); margin-block-end: 18px; }
+  .dot { width: 9px; height: 9px; border-radius: 50%; background: #3f9d5a; }
+  .status.closed .dot { background: #c25a3a; }
+  h1 { font-size: clamp(34px, 4.6vw, 56px); line-height: 1.25; font-weight: 800; }
+  h1 .hl { color: var(--accent-ink); }
+  .lead { margin-block: 18px 30px; font-size: 19px; color: var(--muted); max-width: 36ch; }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; }
+  .hero-photo { border-radius: var(--radius); overflow: hidden; aspect-ratio: 4 / 4.4; background: var(--surface); }
+  .hero-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 30% 50%; display: block; }
+
+  /* sections */
+  section { padding-block: 84px; }
+  h2 { font-size: clamp(28px, 3.4vw, 40px); font-weight: 800; line-height: 1.3; }
+  .sub { color: var(--muted); max-width: 50ch; margin-block-start: 8px; }
+
+  /* menu: a printed-menu list, not a grid of boxes */
+  .tabs { display: flex; flex-wrap: wrap; gap: 10px; margin-block: 28px 36px; }
+  .tab { font: inherit; font-weight: 700; font-size: 16px; cursor: pointer; border: 0; background: transparent; color: var(--ink); border-radius: var(--pill); padding: 8px 20px; box-shadow: inset 0 0 0 2px var(--line); transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out), box-shadow 160ms var(--ease-out), transform 160ms var(--ease-out); }
+  .tab:active { transform: scale(.97); }
+  .tab[aria-pressed="true"] { background: var(--ink); color: var(--bg); box-shadow: none; }
+  .items { display: grid; grid-template-columns: 1fr 1fr; column-gap: 64px; row-gap: 28px; }
+  .item-top { display: flex; align-items: baseline; gap: 10px; }
+  .item h3 { font-size: 19px; font-weight: 700; }
+  .item small { font-size: 13px; font-weight: 700; color: var(--accent-ink); }
+  .leader { flex: 1; min-width: 16px; border-block-end: 2px dotted var(--line); transform: translateY(-5px); }
+  .price { color: var(--accent-ink); font-weight: 800; }
+  .item p { color: var(--muted); font-size: 15px; }
+  .item.fresh { animation: rise 300ms var(--ease-out) both; }
+  .note { margin-block-start: 32px; color: var(--muted); font-size: 14px; }
+
+  /* gallery: three photos, three cells (menu above already pads the gap) */
+  #gallery { padding-block-start: 0; }
+  .gallery { display: grid; grid-template-columns: 1.3fr 1fr; grid-template-rows: 1fr 1fr; gap: 14px; margin-block-start: 30px; height: clamp(380px, 46vw, 540px); }
+  .gallery figure { overflow: hidden; border-radius: var(--radius); background: var(--surface); }
+  .gallery figure:first-child { grid-row: span 2; }
+  .gallery img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 600ms var(--ease-out); }
+
+  /* info */
+  .info { background: var(--surface); }
+  .info-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 64px; margin-block-start: 36px; }
+  .info h3 { font-size: 20px; font-weight: 800; margin-block-end: 10px; }
+  .hours { list-style: none; padding: 0; display: grid; gap: 14px; max-width: 440px; }
+  .hours li { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+  .hours .today { font-weight: 800; color: var(--accent-ink); }
+  .hours small { font-size: 13px; font-weight: 700; margin-inline-start: 8px; }
+  .reach { display: grid; gap: 40px; align-content: start; }
+  .reach p { color: var(--muted); }
+  .reach .btn { margin-block-start: 16px; }
+  bdi { unicode-bidi: isolate; }
+
+  footer { background: var(--surface); border-block-start: 1px solid var(--line); color: var(--muted); padding-block: 32px; font-size: 15px; }
+  .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+
+  /* floating WhatsApp on phones */
+  .fab { position: fixed; inset-block-end: 18px; inset-inline-start: 18px; z-index: 30; width: 58px; height: 58px; border-radius: 50%; background: var(--accent); color: var(--on-accent); display: none; place-items: center; box-shadow: 0 10px 24px -8px rgba(0, 0, 0, .45); transition: transform 160ms var(--ease-out); }
+  .fab:active { transform: scale(.95); }
+  .fab svg { width: 28px; height: 28px; }
+
+  /* the one authored moment: the hero settles in, staggered */
+  @keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+  .hero-copy > *, .hero-photo { animation: rise 700ms var(--ease-out) both; }
+  .hero-copy > :nth-child(2) { animation-delay: 70ms; }
+  .hero-copy > :nth-child(3) { animation-delay: 140ms; }
+  .hero-copy > :nth-child(4) { animation-delay: 210ms; }
+  .hero-photo { animation-delay: 120ms; }
+
+  /* hover only where hover exists (not on touch) */
+  @media (hover: hover) and (pointer: fine) {
+    nav a:hover { color: var(--ink); }
+    .btn-wa:hover { background: #eeb054; }
+    .btn-ghost:hover { box-shadow: inset 0 0 0 2px var(--ink); }
+    .tab:hover:not([aria-pressed="true"]) { box-shadow: inset 0 0 0 2px var(--ink); }
+    .gallery figure:hover img { transform: scale(1.04); }
+  }
+  @media (prefers-color-scheme: dark) {
+    @media (hover: hover) and (pointer: fine) { .btn-wa:hover { background: #f0b960; } }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+
+  @media (max-width: 860px) {
+    nav { display: none; }
+    .bar .btn-wa { display: none; }
+    .hero-grid { grid-template-columns: 1fr; gap: 32px; padding-block: 32px 48px; }
+    .hero-photo { aspect-ratio: 16 / 10; }
+    .items { grid-template-columns: 1fr; }
+    .gallery { grid-template-columns: 1fr 1fr; grid-template-rows: auto; height: auto; }
+    .gallery figure { aspect-ratio: 4 / 3; }
+    .gallery figure:first-child { grid-row: auto; grid-column: span 2; aspect-ratio: 16 / 10; }
+    .info-grid { grid-template-columns: 1fr; gap: 44px; }
+    .hours li { flex-direction: column; align-items: flex-start; gap: 0; }
+    .hours li span:last-child { white-space: nowrap; }
+    section { padding-block: 56px; }
+    .fab { display: grid; }
+  }
+</style>
+</head>
+<body>
+
+<!-- DEMO: the name, prices, hours, address and phone number below are placeholders. Swap them for the real shop's. -->
+<div class="demo">نموذج تجريبي للعرض فقط: الاسم والأسعار والأرقام ليست حقيقية</div>
+
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#top">مقهى سُكّر</a>
+    <nav aria-label="التنقل الرئيسي">
+      <a href="#menu">القائمة</a>
+      <a href="#gallery">أجواؤنا</a>
+      <a href="#info">الدوام والموقع</a>
+    </nav>
+    <a class="btn btn-wa" data-wa href="#" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.4-1.1-2.7s.7-1.9.9-2.2c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.4.1.1.1.6-.1 1.2Z"/></svg>
+      اطلب عبر واتساب
+    </a>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <div class="status" id="status" role="status"><span class="dot" aria-hidden="true"></span><span id="status-text"></span></div>
+      <h1>قهوتك الصباحية <span class="hl">على أصولها</span></h1>
+      <p class="lead">قهوة مختصة محمّصة بعناية، حلويات من صنع اليوم، وجلسة هادئة تناسب الصباح والسهرة.</p>
+      <div class="cta">
+        <a class="btn btn-wa" href="#menu">شاهد القائمة</a>
+        <a class="btn btn-ghost" data-wa="book" href="#" target="_blank" rel="noopener">احجز طاولة</a>
+      </div>
+    </div>
+    <figure class="hero-photo"><img src="assets/interior.jpg" width="1200" height="800" fetchpriority="high" alt="زاوية جلوس دافئة في المقهى بإضاءة هادئة ونباتات خضراء"></figure>
+  </div>
+
+  <section id="menu">
+    <div class="wrap">
+      <h2>ما نقدّمه اليوم</h2>
+      <p class="sub">تُحضَّر الطلبات طازجة. الأسعار بالدينار الأردني.</p>
+
+      <div class="tabs" role="group" aria-label="أقسام القائمة">
+        <button class="tab" data-cat="all" aria-pressed="true">الكل</button>
+        <button class="tab" data-cat="hot" aria-pressed="false">قهوة ساخنة</button>
+        <button class="tab" data-cat="cold" aria-pressed="false">مشروبات باردة</button>
+        <button class="tab" data-cat="sweet" aria-pressed="false">حلويات</button>
+        <button class="tab" data-cat="bite" aria-pressed="false">فطور وسناك</button>
+      </div>
+
+      <div class="items" id="items">
+        <article class="item" data-cat="hot"><div class="item-top"><h3>إسبريسو</h3><span class="leader"></span><span class="price num">1.50</span></div><p>شوت مركّز من حبوب محمّصة محلياً.</p></article>
+        <article class="item" data-cat="hot"><div class="item-top"><h3>فلات وايت</h3><span class="leader"></span><span class="price num">2.75</span></div><p>إسبريسو مزدوج مع حليب مخملي.</p></article>
+        <article class="item" data-cat="hot"><div class="item-top"><h3>قهوة تركية</h3><small>الأكثر طلباً</small><span class="leader"></span><span class="price num">1.25</span></div><p>بالهيل، تُقدَّم مع قطعة راحة.</p></article>
+        <article class="item" data-cat="hot"><div class="item-top"><h3>موكا بالشوكولاتة</h3><span class="leader"></span><span class="price num">3.25</span></div><p>إسبريسو، شوكولاتة داكنة، حليب مبخّر.</p></article>
+        <article class="item" data-cat="cold"><div class="item-top"><h3>آيس لاتيه</h3><span class="leader"></span><span class="price num">3.00</span></div><p>إسبريسو بارد على حليب وثلج.</p></article>
+        <article class="item" data-cat="cold"><div class="item-top"><h3>كولد برو</h3><small>جديد</small><span class="leader"></span><span class="price num">3.50</span></div><p>منقوع على البارد ١٨ ساعة، ناعم وقليل الحموضة.</p></article>
+        <article class="item" data-cat="cold"><div class="item-top"><h3>ليموناضة بالنعناع</h3><span class="leader"></span><span class="price num">2.50</span></div><p>ليمون طازج ونعناع وثلج مجروش.</p></article>
+        <article class="item" data-cat="sweet"><div class="item-top"><h3>كنافة نابلسية</h3><small>صنع اليوم</small><span class="leader"></span><span class="price num">3.75</span></div><p>جبنة نابلسية، قطر خفيف، فستق حلبي.</p></article>
+        <article class="item" data-cat="sweet"><div class="item-top"><h3>تشيز كيك لوتس</h3><span class="leader"></span><span class="price num">3.50</span></div><p>قاعدة بسكويت ولوتس وكريمة ناعمة.</p></article>
+        <article class="item" data-cat="sweet"><div class="item-top"><h3>براونيز دافئ</h3><span class="leader"></span><span class="price num">2.75</span></div><p>شوكولاتة داكنة مع كرة آيس كريم فانيلا.</p></article>
+        <article class="item" data-cat="bite"><div class="item-top"><h3>صحن فطور عربي</h3><span class="leader"></span><span class="price num">5.50</span></div><p>حمص، فول، بيض، جبنة، زيتون، خبز طازج.</p></article>
+        <article class="item" data-cat="bite"><div class="item-top"><h3>كرواسون زعتر وجبنة</h3><span class="leader"></span><span class="price num">2.25</span></div><p>يخرج من الفرن كل صباح.</p></article>
+        <article class="item" data-cat="bite"><div class="item-top"><h3>ساندويش حلومي</h3><span class="leader"></span><span class="price num">3.75</span></div><p>حلومي مشوي، طماطم، روكا، صلصة العسل والخردل.</p></article>
+      </div>
+      <p class="note">أخبرنا عن أي حساسية قبل الطلب.</p>
+    </div>
+  </section>
+
+  <section id="gallery">
+    <div class="wrap">
+      <h2>تفاصيل صغيرة، طعم مختلف</h2>
+      <div class="gallery">
+        <figure><img src="assets/espresso.jpg" width="1200" height="765" loading="lazy" alt="إسبريسو ينساب من آلة القهوة"></figure>
+        <figure><img src="assets/kunafa.jpg" width="1200" height="800" loading="lazy" alt="عش كنافة محشو بالفستق الحلبي"></figure>
+        <figure><img src="assets/latte.jpg" width="1200" height="800" loading="lazy" alt="فنجان لاتيه برسمة حليب على طاولة خشبية"></figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="info" class="info">
+    <div class="wrap">
+      <h2>الدوام والموقع</h2>
+      <div class="info-grid">
+        <div>
+          <h3>أوقات الدوام</h3>
+          <ul class="hours num" id="hours"></ul>
+        </div>
+        <div class="reach">
+          <div>
+            <h3>العنوان</h3>
+            <p>شارع الوصفي، عمّان<br>بالقرب من الدوار الثالث</p>
+            <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&query=Amman%20Jordan" target="_blank" rel="noopener">افتح الخريطة</a>
+          </div>
+          <div>
+            <h3>للطلب والحجز</h3>
+            <p>واتساب: <bdi dir="ltr">+962 79 000 0000</bdi><br>نردّ خلال دقائق أثناء الدوام.</p>
+            <a class="btn btn-wa" data-wa href="#" target="_blank" rel="noopener">اطلب عبر واتساب</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>© مقهى سُكّر، جميع الحقوق محفوظة</span>
+    <span>موقع تجريبي صمّمه Osama Alkhatib · الصور: <bdi dir="ltr">Unsplash (hywoo06, Scott K, Shoeib Abolhassani, Ashwini Chaudhary)</bdi></span>
+  </div>
+</footer>
+
+<a class="fab" data-wa href="#" target="_blank" rel="noopener" aria-label="اطلب عبر واتساب">
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.4-1.1-2.7s.7-1.9.9-2.2c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.4.1.1.1.6-.1 1.2Z"/></svg>
+</a>
+
+<script>
+  // Everything the owner would change lives here.
+  const SHOP = {
+    whatsapp: "962790000000",          // placeholder number, digits only, with country code
+    timezone: "Asia/Amman",
+    // 0 = Sunday ... 6 = Saturday. null = closed that day. 24h clock; 25 means 1 am the next day.
+    hours: { 0: [8, 25], 1: [8, 25], 2: [8, 25], 3: [8, 25], 4: [8, 25], 5: [14, 25], 6: [8, 25] },
+    messages: {
+      order: "مرحباً، أريد أن أطلب من مقهى سُكّر.",
+      book: "مرحباً، أريد حجز طاولة في مقهى سُكّر. العدد: … الوقت: …"
+    }
+  };
+  const DAYS = ["الأحد", "الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت"];
+  const WEEK_ORDER = [6, 0, 1, 2, 3, 4, 5]; // the week starts on Saturday in Jordan
+
+  // WhatsApp links
+  document.querySelectorAll("[data-wa]").forEach(a => {
+    const kind = a.dataset.wa === "book" ? "book" : "order";
+    a.href = `https://wa.me/${SHOP.whatsapp}?text=${encodeURIComponent(SHOP.messages[kind])}`;
+  });
+
+  // Time in the shop's timezone
+  function now() {
+    const parts = new Intl.DateTimeFormat("en-US", { timeZone: SHOP.timezone, weekday: "short", hour: "numeric", minute: "numeric", hour12: false }).formatToParts(new Date());
+    const get = t => parts.find(p => p.type === t).value;
+    const day = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(get("weekday"));
+    return { day, minutes: (+get("hour") % 24) * 60 + +get("minute") };
+  }
+  const fmt = h => {
+    const hh = h % 24;
+    return `${hh % 12 || 12}:00 ${hh < 12 ? "صباحاً" : "مساءً"}`;
+  };
+  const t = now();
+
+  // Hours: neighbouring days with the same hours are shown as one line
+  const groups = [];
+  WEEK_ORDER.forEach(d => {
+    const key = JSON.stringify(SHOP.hours[d]), last = groups[groups.length - 1];
+    if (last && last.key === key) last.days.push(d); else groups.push({ key, days: [d], h: SHOP.hours[d] });
+  });
+  const list = document.getElementById("hours");
+  groups.forEach(g => {
+    const first = DAYS[g.days[0]], end = DAYS[g.days[g.days.length - 1]];
+    const label = g.days.length > 1 ? `${first} إلى ${end}` : first;
+    const li = document.createElement("li");
+    const isToday = g.days.includes(t.day);
+    if (isToday) { li.className = "today"; li.setAttribute("aria-current", "date"); }
+    li.innerHTML = `<span>${label}${isToday ? "<small>اليوم</small>" : ""}</span><span>${g.h ? `${fmt(g.h[0])} إلى ${fmt(g.h[1])}` : "مغلق"}</span>`;
+    list.appendChild(li);
+  });
+
+  // Open / closed badge (handles a shift that runs past midnight)
+  function isOpen({ day, minutes }) {
+    const today = SHOP.hours[day], yesterday = SHOP.hours[(day + 6) % 7];
+    if (today && minutes >= today[0] * 60 && minutes < today[1] * 60) return true;
+    return !!(yesterday && yesterday[1] > 24 && minutes < (yesterday[1] - 24) * 60);
+  }
+  const status = document.getElementById("status"), text = document.getElementById("status-text");
+  if (isOpen(t)) text.textContent = "مفتوح الآن";
+  else { status.classList.add("closed"); const h = SHOP.hours[t.day]; text.textContent = h ? `مغلق الآن، نفتح ${fmt(h[0])}` : "مغلق اليوم"; }
+
+  // Menu filter. Without JavaScript every item stays visible.
+  const tabs = document.querySelectorAll(".tab"), items = document.querySelectorAll(".item");
+  tabs.forEach(tab => tab.addEventListener("click", () => {
+    tabs.forEach(x => x.setAttribute("aria-pressed", String(x === tab)));
+    items.forEach(i => {
+      const show = tab.dataset.cat === "all" || i.dataset.cat === tab.dataset.cat;
+      i.hidden = !show;
+      i.classList.remove("fresh");
+      if (show) { void i.offsetWidth; i.classList.add("fresh"); }
+    });
+  }));
+</script>
+</body>
+</html>
